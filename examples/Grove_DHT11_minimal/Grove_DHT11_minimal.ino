@@ -6,34 +6,28 @@
 
 #include "DHT.h"
 
-// Uncomment whatever type you're using!
-// DHT 11
+// entferne die // vor dem Sensor Typ, den du verwendest
 #define DHTTYPE DHT11
-//#define DHTTYPE DHT22   // DHT 22  (AM2302)
-//#define DHTTYPE DHT21   // DHT 21 (AM2301)
-//#define DHTTYPE DHT10   // DHT 10
-//#define DHTTYPE DHT20   // DHT 20
+//#define DHTTYPE DHT22
+//#define DHTTYPE DHT21
+//#define DHTTYPE DHT10
+//#define DHTTYPE DHT20
 
-/*Notice: The DHT10 and DHT20 is different from other DHT* sensor ,it uses i2c interface rather than one wire*/
-/*So it doesn't require a pin.*/
-// what pin we're connected to（DHT10 and DHT20 don't need define it）
+// DHT10 und DHT20 sind anders als die anderen: sie nutzen I2C und brauchen keinen Pin.
+// an diesem Pin ist der Sensor angeschlossen
 #define DHTPIN 2
-//   DHT11 DHT21 DHT22
+// für DHT11, DHT21 und DHT22
 DHT dht(DHTPIN, DHTTYPE);
-//DHT dht(DHTTYPE);         //   DHT10 DHT20 don't need to define Pin
-
-// Connect pin 1 (on the left) of the sensor to +5V
-// Connect pin 2 of the sensor to whatever your DHTPIN is
-// Connect pin 4 (on the right) of the sensor to GROUND
-// Connect a 10K resistor from pin 2 (data) to pin 1 (power) of the sensor
+// DHT10 und DHT20 brauchen keinen Pin:
+//DHT dht(DHTTYPE);
 
 #if defined(ARDUINO_ARCH_AVR)
-    #define debug  Serial
+    #define debug Serial
 
-#elif defined(ARDUINO_ARCH_SAMD) ||  defined(ARDUINO_ARCH_SAM)
-    #define debug  SerialUSB
+#elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
+    #define debug SerialUSB
 #else
-    #define debug  Serial
+    #define debug Serial
 #endif
 
 void setup() {
@@ -42,7 +36,7 @@ void setup() {
     debug.println("DHTxx test!");
     Wire.begin();
 
-    /*if using WIO link,must pull up the power pin.*/
+    // nur für Wio Link: schalte die Stromversorgung ein
     // pinMode(PIN_GROVE_POWER, OUTPUT);
     // digitalWrite(PIN_GROVE_POWER, 1);
 
@@ -51,8 +45,8 @@ void setup() {
 
 void loop() {
     float temp_hum_val[2] = {0};
-    // Reading temperature or humidity takes about 250 milliseconds!
-    // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
+    // das Auslesen dauert ungefähr 250ms.
+    // die Werte können bis zu 2s alt sein - der Sensor ist sehr langsam.
 
     if (!dht.readTempAndHumidity(temp_hum_val)) {
         debug.print("Humidity: ");

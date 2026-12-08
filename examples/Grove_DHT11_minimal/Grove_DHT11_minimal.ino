@@ -40,11 +40,11 @@ void loop() {
 
     // lese den Sensor aus. das Ergebnis 0 bedeutet: es hat geklappt
     if (sensor.readTempAndHumidity(messWerte) == 0) {
-        Serial.print("Luftfeuchtigkeit: ");
+        // Name:Wert, mit Komma getrennt - so versteht es auch der Serielle Plotter
+        Serial.print("Luftfeuchtigkeit_%:");
         Serial.print(messWerte[0]);
-        Serial.print(" % → Temperatur: ");
-        Serial.print(messWerte[1]);
-        Serial.println(" °C");
+        Serial.print(",Temperatur_°C:");
+        Serial.println(messWerte[1]);
     } else {
         Serial.println("Sensor konnte nicht gelesen werden - prüfe die Verkabelung!");
     }

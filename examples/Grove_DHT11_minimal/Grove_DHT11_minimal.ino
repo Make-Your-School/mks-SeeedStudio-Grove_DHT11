@@ -1,63 +1,53 @@
 // minimal Beispiel um Temperatur und Luftfeuchtigkeit zu messen.
 // für eine Anleitung schaue in die readme.md Datei.
 
-// Example testing sketch for various DHT humidity/temperature sensors
-// Written by ladyada, public domain
+// basiert auf einem Beispiel von ladyada (public domain)
 
+// Achtung: installiere die Library "Grove Temperature And Humidity Sensor" von Seeed Studio!
 #include "DHT.h"
 
-// entferne die // vor dem Sensor Typ, den du verwendest
-#define DHTTYPE DHT11
-//#define DHTTYPE DHT22
-//#define DHTTYPE DHT21
-//#define DHTTYPE DHT10
-//#define DHTTYPE DHT20
+// Pin, an dem der Sensor angeschlossen ist
+const int sensorPin = 2;
+// Typ des Sensors. möglich sind auch DHT21 und DHT22
+const int sensorTyp = DHT11;
+// Pause zwischen zwei Messungen (in Millisekunden).
+// der Sensor ist sehr langsam.
+const int messPause = 1500;
 
-// DHT10 und DHT20 sind anders als die anderen: sie nutzen I2C und brauchen keinen Pin.
-// an diesem Pin ist der Sensor angeschlossen
-#define DHTPIN 2
-// für DHT11, DHT21 und DHT22
-DHT dht(DHTPIN, DHTTYPE);
-// DHT10 und DHT20 brauchen keinen Pin:
-//DHT dht(DHTTYPE);
-
-#if defined(ARDUINO_ARCH_AVR)
-    #define debug Serial
-
-#elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
-    #define debug SerialUSB
-#else
-    #define debug Serial
-#endif
+DHT sensor(sensorPin, sensorTyp);
 
 void setup() {
+    delay(500);
+    Serial.begin(115200);
+    unsigned long startZeit = millis();
+    while ((!Serial) && ((millis() - startZeit) < 6000)) {
+        // warte bis der computer sich mit dem Arduino Seriell verbunden hat.
+        // oder mache nach über 6s warten ohne Verbindung weiter.
+        1;
+    }
+    delay(500);
+    Serial.println("Grove_DHT11_minimal.ino");
 
-    debug.begin(115200);
-    debug.println("DHTxx test!");
+    // starte die I2C Verbindung (braucht die Library)
     Wire.begin();
-
-    // nur für Wio Link: schalte die Stromversorgung ein
-    // pinMode(PIN_GROVE_POWER, OUTPUT);
-    // digitalWrite(PIN_GROVE_POWER, 1);
-
-    dht.begin();
+    // starte den Sensor
+    sensor.begin();
 }
 
 void loop() {
-    float temp_hum_val[2] = {0};
-    // das Auslesen dauert ungefähr 250ms.
-    // die Werte können bis zu 2s alt sein - der Sensor ist sehr langsam.
+    // Platz für zwei Werte: Luftfeuchtigkeit und Temperatur
+    float messWerte[2] = {0};
 
-    if (!dht.readTempAndHumidity(temp_hum_val)) {
-        debug.print("Humidity: ");
-        debug.print(temp_hum_val[0]);
-        debug.print(" %\t");
-        debug.print("Temperature: ");
-        debug.print(temp_hum_val[1]);
-        debug.println(" *C");
+    // lese den Sensor aus. das Ergebnis 0 bedeutet: es hat geklappt
+    if (sensor.readTempAndHumidity(messWerte) == 0) {
+        Serial.print("Luftfeuchtigkeit: ");
+        Serial.print(messWerte[0]);
+        Serial.print(" % → Temperatur: ");
+        Serial.print(messWerte[1]);
+        Serial.println(" °C");
     } else {
-        debug.println("Failed to get temprature and humidity value.");
+        Serial.println("Sensor konnte nicht gelesen werden - prüfe die Verkabelung!");
     }
 
-    delay(1500);
+    delay(messPause);
 }

@@ -1,3 +1,5 @@
+// minimal Beispiel um Temperatur und Luftfeuchtigkeit zu messen.
+// für eine Anleitung schaue in die readme.md Datei.
 
 // Example testing sketch for various DHT humidity/temperature sensors
 // Written by ladyada, public domain

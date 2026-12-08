@@ -1,7 +1,5 @@
 # Temperatur und Luftfeuchtigkeit (DHT11)
 
-> **Hinweis:** dieses Beispiel wurde noch nicht mit dem DHT11 Sensor getestet.
-
 Luftfeuchtigkeit und Temperatur werden regelmäßig angezeigt.
 
 - schließe den DHT11 Sensor an Pin D2 auf dem Grove Shield an

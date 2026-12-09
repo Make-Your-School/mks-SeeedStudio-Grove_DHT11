@@ -1,5 +1,6 @@
 // minimal Beispiel um Temperatur und Luftfeuchtigkeit zu messen.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_DHT11
 
 // basiert auf einem Beispiel von ladyada (public domain)
 

@@ -26,7 +26,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_DHT11_minimal.ino");
+    Serial.println("Luftfeuchtigkeitssensor-minimal.ino");
 
     // starte die I2C Verbindung (braucht die Library)
     Wire.begin();
